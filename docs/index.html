@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Caomei API — One key for Claude, GPT &amp; Gemini. Lower cost, zero rate-limit headaches.</title>
+<meta name="description" content="Drop-in OpenAI &amp; Anthropic compatible API gateway. Use Claude, GPT and Gemini in Claude Code, Cursor, Cline and any SDK with one key. Pay-as-you-go, $1 free trial credit." />
+<meta property="og:title" content="Caomei API — One key for every frontier model" />
+<meta property="og:description" content="OpenAI &amp; Anthropic compatible gateway. Works with Claude Code, Cursor, Cline, Roo Code, Cherry Studio &amp; Open WebUI. Claim $1 free trial credit." />
+<meta property="og:url" content="https://caomei-api.com/" />
+<meta property="og:type" content="website" />
+<link rel="canonical" href="https://caomei-api.com/" />
+<style>
+  :root{
+    --bg:#0b0d12;--bg2:#11141b;--card:#151922;--line:#232836;
+    --text:#e8ebf2;--muted:#9aa3b5;--brand:#ff4d6d;--brand2:#7c5cff;--ok:#22c55e;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  /* nav */
+  nav{position:sticky;top:0;z-index:10;background:rgba(11,13,18,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-weight:800;font-size:20px;letter-spacing:-.02em}
+  .logo span{background:linear-gradient(90deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .nav-links{display:flex;gap:28px;font-size:14px;color:var(--muted)}
+  .nav-links a:hover{color:var(--text)}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:10px;font-weight:600;font-size:15px;transition:.15s;cursor:pointer;border:0}
+  .btn-primary{background:linear-gradient(90deg,var(--brand),var(--brand2));color:#fff;box-shadow:0 6px 24px rgba(255,77,109,.3)}
+  .btn-primary:hover{transform:translateY(-1px);box-shadow:0 10px 30px rgba(255,77,109,.45)}
+  .btn-ghost{border:1px solid var(--line);color:var(--text);background:transparent}
+  .btn-ghost:hover{border-color:#3a4155;background:var(--bg2)}
+  /* hero */
+  .hero{padding:96px 0 72px;text-align:center;position:relative;overflow:hidden}
+  .hero:before{content:"";position:absolute;inset:-200px 0 auto 0;height:600px;background:radial-gradient(600px 300px at 50% 30%,rgba(255,77,109,.2),transparent 70%);pointer-events:none}
+  .pill{display:inline-flex;gap:8px;align-items:center;padding:6px 14px;border:1px solid var(--line);border-radius:999px;font-size:13px;color:var(--muted);background:var(--bg2);margin-bottom:24px}
+  .pill b{color:var(--ok)}
+  h1{font-size:clamp(36px,6vw,64px);line-height:1.08;letter-spacing:-.035em;font-weight:800;max-width:900px;margin:0 auto 20px}
+  h1 .grad{background:linear-gradient(90deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{font-size:19px;color:var(--muted);max-width:700px;margin:0 auto 36px}
+  .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .trust{margin-top:28px;font-size:13px;color:var(--muted);display:flex;gap:22px;justify-content:center;flex-wrap:wrap}
+  .trust span:before{content:"✓ ";color:var(--ok)}
+  /* code */
+  .code-card{max-width:760px;margin:56px auto 0;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .tabs{display:flex;border-bottom:1px solid var(--line);background:var(--bg2);overflow-x:auto}
+  .tab{padding:12px 18px;font-size:13px;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
+  .tab.active{color:var(--text);border-color:var(--brand)}
+  pre{padding:20px;font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:13.5px;overflow-x:auto;color:#cdd6f4;display:none}
+  pre.active{display:block}
+  .k{color:#cba6f7}.s{color:#a6e3a1}.c{color:#6c7086}
+  /* sections */
+  section{padding:80px 0}
+  .sec-title{text-align:center;margin-bottom:48px}
+  .sec-title h2{font-size:clamp(28px,4vw,40px);letter-spacing:-.03em;margin-bottom:10px}
+  .sec-title p{color:var(--muted);font-size:17px}
+  .grid{display:grid;gap:18px}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+  .card .ic{font-size:26px;margin-bottom:12px}
+  .card h3{font-size:18px;margin-bottom:6px}
+  .card p{color:var(--muted);font-size:15px}
+  /* tools */
+  .tools{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+  .tool{padding:10px 18px;border:1px solid var(--line);border-radius:999px;background:var(--bg2);font-size:14px}
+  /* table */
+  .tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius)}
+  table{width:100%;border-collapse:collapse;font-size:15px;min-width:640px}
+  th,td{padding:14px 18px;text-align:left;border-bottom:1px solid var(--line)}
+  th{background:var(--bg2);color:var(--muted);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+  tr:last-child td{border-bottom:0}
+  .save{color:var(--ok);font-weight:700}
+  .note{color:var(--muted);font-size:13px;margin-top:12px;text-align:center}
+  /* steps */
+  .step-n{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--brand2));display:grid;place-items:center;font-weight:800;margin-bottom:14px}
+  /* faq */
+  details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin-bottom:12px}
+  summary{cursor:pointer;font-weight:600;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary:after{content:"+";float:right;color:var(--muted)}
+  details[open] summary:after{content:"–"}
+  details p{color:var(--muted);margin-top:10px;font-size:15px}
+  /* final cta */
+  .final{text-align:center;background:linear-gradient(135deg,rgba(255,77,109,.16),rgba(124,92,255,.14));border:1px solid var(--line);border-radius:22px;padding:56px 24px}
+  .final h2{font-size:clamp(26px,4vw,38px);letter-spacing:-.03em;margin-bottom:10px}
+  .final p{color:var(--muted);margin-bottom:26px}
+  footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-size:13px}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  footer a:hover{color:var(--text)}
+  @media(max-width:720px){.nav-links{display:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="https://caomei-api.com/">🍓 <span>Caomei</span> API</a>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#docs">Quickstart</a>
+      <a href="#affiliate">Affiliate</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <a class="btn btn-primary" href="https://caomei-api.com/register?utm_source=landing&amp;utm_medium=nav">Get API Key</a>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="wrap">
+    <div class="pill"><b>●</b> 99%+ 7-day availability · Real-time channel monitoring</div>
+    <h1>One API key for <span class="grad">Claude, GPT &amp; Gemini</span></h1>
+    <p class="sub">Drop-in OpenAI &amp; Anthropic compatible gateway. Plug it into Claude Code, Cursor, Cline or any SDK in 30 seconds — pay only for what you use at significantly lower rates than official list pricing.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="https://caomei-api.com/register?utm_source=landing&amp;utm_medium=hero">Claim $1 free credit →</a>
+      <a class="btn btn-ghost" href="#docs">60s Quickstart</a>
+    </div>
+    <div class="trust">
+      <span>No monthly subscription</span><span>$1 free trial credit</span><span>Risk-free starter pack</span><span>Streaming &amp; tool-calling</span>
+    </div>
+
+    <div class="code-card">
+      <div class="tabs">
+        <div class="tab active" data-t="t1">Claude Code</div>
+        <div class="tab" data-t="t2">Python (OpenAI SDK)</div>
+        <div class="tab" data-t="t3">Anthropic SDK</div>
+        <div class="tab" data-t="t4">cURL</div>
+      </div>
+<pre id="t1" class="active"><span class="c"># Just two env vars — that's it</span>
+<span class="k">export</span> ANTHROPIC_BASE_URL=<span class="s">"https://caomei-api.com"</span>
+<span class="k">export</span> ANTHROPIC_AUTH_TOKEN=<span class="s">"sk-your-key"</span>
+claude</pre>
+<pre id="t2"><span class="k">from</span> openai <span class="k">import</span> OpenAI
+
+client = OpenAI(
+    base_url=<span class="s">"https://caomei-api.com/v1"</span>,
+    api_key=<span class="s">"sk-your-key"</span>,
+)
+r = client.chat.completions.create(
+    model=<span class="s">"claude-sonnet-4-5"</span>,
+    messages=[{<span class="s">"role"</span>: <span class="s">"user"</span>, <span class="s">"content"</span>: <span class="s">"Hello!"</span>}],
+)
+print(r.choices[0].message.content)</pre>
+<pre id="t3"><span class="k">import</span> anthropic
+
+client = anthropic.Anthropic(
+    base_url=<span class="s">"https://caomei-api.com"</span>,
+    api_key=<span class="s">"sk-your-key"</span>,
+)
+msg = client.messages.create(
+    model=<span class="s">"claude-sonnet-4-5"</span>, max_tokens=1024,
+    messages=[{<span class="s">"role"</span>: <span class="s">"user"</span>, <span class="s">"content"</span>: <span class="s">"Hello!"</span>}],
+)
+print(msg.content[0].text)</pre>
+<pre id="t4">curl https://caomei-api.com/v1/messages \
+  -H <span class="s">"x-api-key: sk-your-key"</span> \
+  -H <span class="s">"anthropic-version: 2023-06-01"</span> \
+  -H <span class="s">"content-type: application/json"</span> \
+  -d <span class="s">'{"model":"claude-sonnet-4-5","max_tokens":256,
+       "messages":[{"role":"user","content":"Hello!"}]}'</span></pre>
+    </div>
+  </div>
+</header>
+
+<!-- ================= FEATURES ================= -->
+<section id="features">
+  <div class="wrap">
+    <div class="sec-title">
+      <h2>Built for developers who ship</h2>
+      <p>Stop juggling multiple subscriptions, regional blocks and rate limits.</p>
+    </div>
+    <div class="grid g3">
+      <div class="card"><div class="ic">🔌</div><h3>Drop-in compatible</h3><p>Native Anthropic <code>/v1/messages</code> and OpenAI <code>/v1/chat/completions</code>. Swap the base URL, keep 100% of your code.</p></div>
+      <div class="card"><div class="ic">💸</div><h3>Pay-as-you-go &amp; risk-free</h3><p>No $20/mo seats. Test free with $1 trial credit or grab our starter pack with a full satisfaction refund guarantee.</p></div>
+      <div class="card"><div class="ic">⚡</div><h3>High availability</h3><p>Multi-channel load balancing with automatic failover so long coding and agent sessions stay uninterrupted.</p></div>
+      <div class="card"><div class="ic">🧠</div><h3>Frontier models, day one</h3><p>Full-capability Claude Opus / Sonnet / Haiku, GPT and Gemini models — zero model downgrading or substitution.</p></div>
+      <div class="card"><div class="ic">🛠️</div><h3>Full protocol support</h3><p>Streaming, tool use / function calling, vision, prompt caching and long context work out of the box.</p></div>
+      <div class="card"><div class="ic">🔒</div><h3>Private by default</h3><p>Prompts and completions are never stored or logged. Scope, limit and revoke API keys anytime in your console.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TOOLS ================= -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-title"><h2>Works with your favorite AI tools</h2><p>Tested daily across top coding agents and chat clients.</p></div>
+    <div class="tools">
+      <div class="tool">Claude Code</div><div class="tool">Cursor</div><div class="tool">Cline</div><div class="tool">Roo Code</div>
+      <div class="tool">Codex CLI</div><div class="tool">Cherry Studio</div><div class="tool">Open WebUI</div><div class="tool">LobeChat</div>
+      <div class="tool">LangChain</div><div class="tool">LlamaIndex</div><div class="tool">n8n</div><div class="tool">Dify</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRICING ================= -->
+<section id="pricing">
+  <div class="wrap">
+    <div class="sec-title"><h2>Transparent, developer-friendly pricing</h2><p>Billed per 1M tokens with discounted prompt-cache reads. Check live multipliers inside the console.</p></div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Model Family</th><th>Protocol</th><th>Prompt Caching</th><th>Billing Mode</th></tr></thead>
+        <tbody>
+          <tr><td><b>Claude Opus / Sonnet / Haiku</b></td><td>Anthropic &amp; OpenAI</td><td>Supported (discounted)</td><td class="save">Pay-as-you-go · Low multiplier</td></tr>
+          <tr><td><b>GPT-5 / GPT-4o / o-series</b></td><td>OpenAI <code>/v1</code></td><td>Supported</td><td class="save">Pay-as-you-go · Low multiplier</td></tr>
+          <tr><td><b>Gemini Pro / Flash</b></td><td>OpenAI compatible</td><td>Supported</td><td class="save">Pay-as-you-go · Low multiplier</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">View exact per-model token rates and live channel health directly at <a href="https://caomei-api.com/" style="color:var(--brand);text-decoration:underline">caomei-api.com</a>.</p>
+  </div>
+</section>
+
+<!-- ================= HOW IT WORKS ================= -->
+<section id="docs" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-title"><h2>Up and running in 60 seconds</h2></div>
+    <div class="grid g3">
+      <div class="card"><div class="step-n">1</div><h3>Create an account</h3><p>Sign up at <a href="https://caomei-api.com/" style="color:var(--brand)">caomei-api.com</a> and redeem your <b>$1 free trial credit</b>.</p></div>
+      <div class="card"><div class="step-n">2</div><h3>Generate an API key</h3><p>Create a key in the dashboard. Set custom quota limits or model scopes per key.</p></div>
+      <div class="card"><div class="step-n">3</div><h3>Swap the base URL</h3><p>Point Anthropic tools to <code>https://caomei-api.com</code> or OpenAI tools to <code>https://caomei-api.com/v1</code>.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= AFFILIATE ================= -->
+<section id="affiliate" style="padding-top:0">
+  <div class="wrap">
+    <div class="card" style="display:flex;gap:28px;align-items:center;flex-wrap:wrap;justify-content:space-between;padding:36px">
+      <div style="max-width:640px">
+        <h2 style="font-size:28px;letter-spacing:-.02em;margin-bottom:8px">💰 Earn up to 20% lifetime commission</h2>
+        <p style="color:var(--muted)">Directory owners, YouTubers, open-source maintainers and community builders: earn recurring commission on every top-up your referrals make. Custom trial codes &amp; higher tiers available for partners.</p>
+      </div>
+      <a class="btn btn-primary" href="mailto:4818917@gmail.com?subject=Caomei%20API%20Affiliate%20Partnership">Become a partner</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section id="faq" style="padding-top:0">
+  <div class="wrap" style="max-width:800px">
+    <div class="sec-title"><h2>FAQ</h2></div>
+    <details><summary>Is Caomei API compatible with official SDKs and Claude Code?</summary><p>Yes. We expose both the native Anthropic Messages API (<code>https://caomei-api.com</code>) and the OpenAI Chat Completions API (<code>https://caomei-api.com/v1</code>). Just replace <code>base_url</code> and <code>api_key</code>.</p></details>
+    <details><summary>How do I get the $1 free trial credit?</summary><p>Register at <a href="https://caomei-api.com/" style="text-decoration:underline">caomei-api.com</a> and redeem a trial code in Dashboard → Redeem, or message online support in the console with your registered email.</p></details>
+    <details><summary>Do you log or train on my prompts?</summary><p>Never. We only record token counts, model names and timestamps required for billing and quota tracking.</p></details>
+    <details><summary>What if I'm not satisfied after testing?</summary><p>New users can start with free trial credit or our low-cost starter pack — if it doesn't meet your workflow needs, contact support for a full refund.</p></details>
+    <details><summary>Need official Plus / Pro account top-up instead of API?</summary><p>If you prefer fixed monthly official subscriptions on your own account, visit our self-service top-up store at <a href="https://vip.caomei-api.com/" style="color:var(--brand);text-decoration:underline">vip.caomei-api.com</a> (30-second delivery with 30-day warranty).</p></details>
+  </div>
+</section>
+
+<!-- ================= FINAL CTA ================= -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="final">
+      <h2>Start building in under a minute</h2>
+      <p>$1 free trial credit · No monthly commitment · Instant setup</p>
+      <a class="btn btn-primary" href="https://caomei-api.com/register?utm_source=landing&amp;utm_medium=footer_cta">Get your API key →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 Caomei API (<a href="https://caomei-api.com/">caomei-api.com</a>). Independent API gateway — not affiliated with Anthropic, OpenAI or Google.</div>
+    <div style="display:flex;gap:20px">
+      <a href="https://caomei-api.com/">Console</a>
+      <a href="https://vip.caomei-api.com/">VIP Top-up</a>
+      <a href="mailto:4818917@gmail.com">Partner / Support</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
+    document.querySelectorAll('.tab,pre').forEach(e=>e.classList.remove('active'));
+    t.classList.add('active');document.getElementById(t.dataset.t).classList.add('active');
+  }));
+</script>
+</body>
+</html>
