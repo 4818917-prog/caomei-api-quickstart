@@ -177,3 +177,17 @@ llm = ChatOpenAI(
 | Works in cURL, fails in client | Base URL `/v1` mismatch | Anthropic protocol uses `https://caomei-api.com` (no `/v1`); OpenAI protocol uses `https://caomei-api.com/v1` |
 
 Need help? Use the live support chat on **https://caomei-api.com/** or email **4818917@gmail.com**.
+
+---
+
+## 9. Live Channel Health & Model Authenticity
+
+- **Transparent Low Rates**: Flagship channels priced at **10%–17% of official list rates** (up to **83%–90% savings** on Gemini, GPT & Claude).
+- **30-Day Probe Uptime**: Continuously monitored (Claude 96.81%, GPT 97.28%, Gemini 95.74%).
+- **Verified Frontier Models**: Tested with third-party model fingerprint detector (`Ikaleio/lm-detector`) — zero model substitution or downgrading.
+
+### 30-Day Channel Availability & Pricing Tiers
+![30-Day Channel Monitoring](docs/assets/channel-uptime-30d.jpg)
+
+### Model Fingerprint Verification (`Ikaleio/lm-detector`)
+![Model Fingerprint Verification](docs/assets/fingerprint-verification.jpg)
