@@ -16,6 +16,7 @@
 | Anthropic-compatible base URL | `https://caomei-api.com` |
 | OpenAI-compatible base URL | `https://caomei-api.com/v1` |
 | Auth header | `Authorization: Bearer sk-...` or `x-api-key: sk-...` |
+| Payment / Top-up | Alipay & WeChat Pay (instant auto top-up); International users: **USDT (TRC20 / Base / ERC20)** via `4818917@gmail.com` or live chat for instant redeem codes |
 
 ---
 
